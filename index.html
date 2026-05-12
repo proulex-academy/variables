@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="proulexApp">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Variables</title>
+
+  <!-- ANGULAR -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+  <!-- TAILWIND -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;900&family=Fira+Code:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top left, rgba(59,130,246,.15), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(139,92,246,.15), transparent 30%),
+      #020617;
+
+      color:white;
+      overflow-x:hidden;
+      font-family:'Poppins',sans-serif;
+      min-height:100vh;
+    }
+
+    .glass{
+      background:rgba(15,23,42,.7);
+      backdrop-filter:blur(14px);
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+
+    .hero-title{
+      background:linear-gradient(90deg,#38bdf8,#8b5cf6,#22c55e);
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .editor{
+      border-radius:22px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.08);
+      background:#0f172a;
+      transition:.35s;
+      width:100%;
+    }
+
+    .editor:hover{
+      transform:translateY(-6px);
+      box-shadow:0 20px 40px rgba(0,0,0,.35);
+    }
+
+    .editor-header{
+      background:#111827;
+      padding:14px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+
+    .dots{
+      display:flex;
+      gap:8px;
+    }
+
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+    }
+
+    .code{
+      padding:24px;
+      font-family:'Fira Code', monospace;
+      font-size:14px;
+      line-height:2;
+      overflow:auto;
+    }
+
+    .comment{
+      color:#64748b;
+    }
+
+    .string{
+      color:#22c55e;
+    }
+
+    .number{
+      color:#facc15;
+    }
+
+    .type{
+      color:#38bdf8;
+    }
+
+    .boolean{
+      color:#f472b6;
+    }
+
+    .python{
+      border-top:5px solid #facc15;
+    }
+
+    .java{
+      border-top:5px solid #f97316;
+    }
+
+    .csharp{
+      border-top:5px solid #2522c5;
+    }
+
+    .floating{
+      animation:float 4s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-8px);
+      }
+    }
+
+    .typing{
+      border-right:3px solid #38bdf8;
+      white-space:nowrap;
+      overflow:hidden;
+      width:0;
+      animation:typing 5s steps(40,end) forwards;
+    }
+
+    @keyframes typing{
+      from{
+        width:0;
+      }
+      to{
+        width:100%;
+      }
+    }
+
+    .variable-card{
+      background:#0f172a;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:20px;
+      padding:24px;
+      transition:.3s;
+      width:100%;
+    }
+
+    .variable-card:hover{
+      transform:translateY(-5px);
+      background:#13203a;
+    }
+
+    .section-spacing{
+      padding-top:80px;
+      padding-bottom:80px;
+    }
+
+    @media(max-width:768px){
+
+      .typing{
+        white-space:normal;
+        border-right:none;
+        animation:none;
+        width:100%;
+      }
+
+      .code{
+        font-size:13px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body ng-controller="MainController">
+
+  <!-- HERO -->
+  <section class="min-h-screen flex items-center justify-center px-5 py-16">
+
+    <div class="max-w-7xl w-full grid lg:grid-cols-2 gap-14 items-center">
+
+      <!-- IZQUIERDA -->
+      <div class="space-y-8">
+
+        <div class="inline-block px-5 py-2 rounded-full bg-cyan-500/20 border border-cyan-400/20 text-cyan-300 text-sm tracking-widest uppercase">
+          Programación Moderna
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+
+          <img src="plx.png"
+               class="w-28 h-28 object-contain floating"
+               alt="Logo">
+
+          <div>
+
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black hero-title leading-tight">
+              Proulex Academy
+            </h1>
+
+            <p class="mt-5 text-slate-300 text-lg sm:text-xl typing">
+              Aprende variables y sintaxis de programación visualmente.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="glass rounded-3xl p-6 sm:p-8">
+
+          <h2 class="text-2xl sm:text-3xl font-bold text-cyan-300 mb-4">
+            ¿Qué es una variable?
+          </h2>
+
+          <p class="text-slate-200 text-base sm:text-lg leading-relaxed">
+            "Una variable es un espacio reservado en la memoria de un dispositivo
+            para almacenar valores de diferentes tipos"
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- DERECHA -->
+      <div class="glass rounded-3xl p-6 sm:p-10">
+
+        <h2 class="text-4xl sm:text-5xl font-black hero-title mb-10 text-center lg:text-left">
+          Tipos de Variables
+        </h2>
+
+        <div class="grid gap-5">
+
+          <div class="variable-card">
+            <h3 class="text-2xl font-bold text-yellow-400 mb-2">
+              Entero (int)
+            </h3>
+
+            <p class="text-slate-300 leading-relaxed">
+              Almacena números enteros sin decimales.
+              Ejemplo: 10, 25, 100.
+            </p>
+          </div>
+
+          <div class="variable-card">
+            <h3 class="text-2xl font-bold text-cyan-400 mb-2">
+              Flotante (float)
+            </h3>
+
+            <p class="text-slate-300 leading-relaxed">
+              Guarda números con punto decimal.
+              Ejemplo: 1.75, 80.5.
+            </p>
+          </div>
+
+          <div class="variable-card">
+            <h3 class="text-2xl font-bold text-green-400 mb-2">
+              String
+            </h3>
+
+            <p class="text-slate-300 leading-relaxed">
+              Almacena texto o cadenas de caracteres.
+              Ejemplo: nombres, correos y teléfonos.
+            </p>
+          </div>
+
+          <div class="variable-card">
+            <h3 class="text-2xl font-bold text-pink-400 mb-2">
+              Booleano (bool)
+            </h3>
+
+            <p class="text-slate-300 leading-relaxed">
+              Representa valores lógicos:
+              verdadero o falso.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EDITORES -->
+  <section class="section-spacing px-5">
+
+    <div class="max-w-7xl mx-auto">
+
+      <div class="text-center mb-16">
+
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black hero-title mb-5">
+          Declaración de Variables
+        </h2>
+
+        <p class="text-slate-400 text-lg sm:text-xl">
+          Cada lenguaje maneja los tipos de datos de forma diferente.
+        </p>
+
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- PYTHON -->
+        <div class="editor python">
+
+          <div class="editor-header">
+
+            <div class="dots">
+              <div class="dot bg-red-500"></div>
+              <div class="dot bg-yellow-400"></div>
+              <div class="dot bg-green-500"></div>
+            </div>
+
+            <span class="text-yellow-400 font-semibold">
+              variables.py
+            </span>
+
+          </div>
+
+          <div class="code">
+
+            <div class="comment">
+              # Python usa tipado dinámico
+            </div>
+
+            <br>
+
+            <div>nombre = <span class="string">"Juan Gómez"</span></div>
+            <div>edad = <span class="number">25</span></div>
+            <div>altura = <span class="number">1.75</span></div>
+            <div>peso = <span class="number">80.5</span></div>
+            <div>estatus = <span class="boolean">True</span></div>
+            <div>correo = <span class="string">"juan@example.com"</span></div>
+            <div>celular = <span class="string">"3312345678"</span></div>
+
+          </div>
+
+        </div>
+
+        <!-- JAVA -->
+        <div class="editor java">
+
+          <div class="editor-header">
+
+            <div class="dots">
+              <div class="dot bg-red-500"></div>
+              <div class="dot bg-yellow-400"></div>
+              <div class="dot bg-green-500"></div>
+            </div>
+
+            <span class="text-orange-400 font-semibold">
+              Main.java
+            </span>
+
+          </div>
+
+          <div class="code">
+
+            <div class="comment">
+              // Java usa tipado estricto
+            </div>
+
+            <br>
+
+            <div><span class="type">String</span> nombre = <span class="string">"Juan Gómez"</span>;</div>
+            <div><span class="type">int</span> edad = <span class="number">25</span>;</div>
+            <div><span class="type">float</span> altura = <span class="number">1.75f</span>;</div>
+            <div><span class="type">float</span> peso = <span class="number">80.5f</span>;</div>
+            <div><span class="type">boolean</span> estatus = <span class="boolean">true</span>;</div>
+            <div><span class="type">String</span> correo = <span class="string">"juan@example.com"</span>;</div>
+            <div><span class="type">String</span> celular = <span class="string">"3312345678"</span>;</div>
+
+          </div>
+
+        </div>
+
+        <!-- C# -->
+        <div class="editor csharp">
+
+          <div class="editor-header">
+
+            <div class="dots">
+              <div class="dot bg-red-500"></div>
+              <div class="dot bg-yellow-400"></div>
+              <div class="dot bg-green-500"></div>
+            </div>
+
+            <span class="text-green-400 font-semibold">
+              Program.cs
+            </span>
+
+          </div>
+
+          <div class="code">
+
+            <div class="comment">
+              // C# es muy parecido a Java
+            </div>
+
+            <br>
+
+            <div><span class="type">string</span> nombre = <span class="string">"Juan Gómez"</span>;</div>
+            <div><span class="type">int</span> edad = <span class="number">25</span>;</div>
+            <div><span class="type">float</span> altura = <span class="number">1.75f</span>;</div>
+            <div><span class="type">float</span> peso = <span class="number">80.5f</span>;</div>
+            <div><span class="type">bool</span> estatus = <span class="boolean">true</span>;</div>
+            <div><span class="type">string</span> correo = <span class="string">"juan@example.com"</span>;</div>
+            <div><span class="type">string</span> celular = <span class="string">"3312345678"</span>;</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-10 border-t border-white/10 text-center text-slate-500 px-5">
+
+    <p class="text-lg">
+      © 2026 Proulex Academy
+    </p>
+
+    <p class="text-sm mt-2">
+      Programado por especialistas
+    </p>
+
+  </footer>
+
+  <!-- ANGULAR -->
+  <script>
+
+    const app = angular.module('proulexApp', []);
+
+    app.controller('MainController', function($scope){
+
+      $scope.title = "Proulex Academy";
+
+    });
+
+  </script>
+
+</body>
+</html>
